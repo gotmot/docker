@@ -1,0 +1,19 @@
+grades_str = input("Введите оценки через пробел: ")
+
+grades = [int(g) for g in grades_str.split()]
+print("Список оценок:", grades)
+
+count = lambda seq, x: sum(1 for g in seq if g == x)
+counts = {g: count(grades, g) for g in set(grades)}
+print("Сколько раз встречается каждая оценка:", counts)
+
+sorted_counts = sorted(counts.items(), key=lambda item: item[1], reverse=True)
+print("Оценки по убыванию частоты:")
+for grade, num in sorted_counts:
+    print(f"  оценка {grade} — {num} раз(а)")
+
+most_frequent = lambda c: max(c, key=lambda g: c[g])
+print("Самая частая оценка:", most_frequent(counts))
+
+average = lambda seq: sum(seq) / len(seq)
+print("Средний балл:", average(grades))
