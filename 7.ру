@@ -1,0 +1,16 @@
+def copy_file(src, dst, block_size=1024 * 1024):
+    with open(src, "rb") as fin, open(dst, "wb") as fout:
+        while True:
+            chunk = fin.read(block_size)
+
+            if not chunk:
+                break
+
+            fout.write(chunk)
+
+
+copy_file("input.txt", "copy_input.txt")
+print("Готово! Файл скопирован.")
+
+copy_file("second.txt", "second_copy.txt")
+print("Готово! Файл скопирован.")
