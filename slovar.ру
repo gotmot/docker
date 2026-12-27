@@ -1,0 +1,78 @@
+def add_word(dictionary):
+    """Добавляет слово и перевод в словарь."""
+    word = input("Введите иностранное слово: ").strip()
+    if not word:
+        print("Слово не может быть пустым!")
+        return
+    if word in dictionary:
+        answer = input("Такое слово уже есть. Заменить перевод? (да/нет): ").strip().lower()
+        if answer != "да":
+            print("Слово оставлено без изменений.")
+            return
+    translation = input("Введите перевод: ").strip()
+    if not translation:
+        print("Перевод не может быть пустым!")
+        return
+    dictionary[word] = translation
+    print(f"Слово \"{word}\" добавлено.")
+
+
+def find_word(dictionary):
+    """Ищет слово в словаре и выводит перевод."""
+    word = input("Введите слово для поиска: ").strip()
+    if word in dictionary:
+        print(f"{word} — {dictionary[word]}")
+    else:
+        print(f"Слово \"{word}\" не найдено в словаре.")
+
+
+def delete_word(dictionary):
+    """Удаляет слово из словаря."""
+    word = input("Введите слово для удаления: ").strip()
+    if word in dictionary:
+        del dictionary[word]
+        print(f"Слово \"{word}\" удалено.")
+    else:
+        print(f"Слово \"{word}\" не найдено в словаре.")
+
+
+def show_all(dictionary):
+    """Выводит весь словарь."""
+    if not dictionary:
+        print("Словарь пуст.")
+        return
+    print("Словарь иностранных слов:")
+    for word, translation in dictionary.items():
+        print(f"  {word} — {translation}")
+
+
+def main():
+    """Меню программы \"Словарь иностранных слов\"."""
+    dictionary = {"hello": "привет", "book": "книга", "cat": "кот"}
+
+    while True:
+        print("\n=== Словарь иностранных слов ===")
+        print("1 — Добавить слово")
+        print("2 — Найти слово")
+        print("3 — Удалить слово")
+        print("4 — Вывести весь словарь")
+        print("0 — Выход")
+
+        choice = input("Выберите пункт меню: ").strip()
+
+        if choice == "1":
+            add_word(dictionary)
+        elif choice == "2":
+            find_word(dictionary)
+        elif choice == "3":
+            delete_word(dictionary)
+        elif choice == "4":
+            show_all(dictionary)
+        elif choice == "0":
+            print("До свидания!")
+            break
+        else:
+            print("Нет такого пункта меню, попробуйте ещё раз.")
+
+
+main()
